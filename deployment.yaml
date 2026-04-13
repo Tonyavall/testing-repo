@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: testing-app
+  namespace: testing-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: testing-app
+  template:
+    metadata:
+      labels:
+        app: testing-app
+    spec:
+      containers:
+        - name: testing-app
+          image: nginxdemos/hello:plain-text
+          ports:
+            - containerPort: 80

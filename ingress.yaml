@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-tvallesc
+  namespace: dev-tvallesc
+  annotations:
+    external-dns.alpha.kubernetes.io/target: 9c541a3e-2525-40b1-9e98-0117ee4e62b3.cfargotunnel.com
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: testing.vallescas.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dev-tvallesc
+                port:
+                  number: 80
